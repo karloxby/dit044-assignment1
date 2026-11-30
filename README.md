@@ -9,13 +9,11 @@ a lot in common, since both represent cars.
 - Create an inheritance hierarchy where Volvo240 and Saab95 are both
 included, which eliminates all code duplication and follows the Open-Closed
 Principle. This should not change the functionality of the classes, only
-their structure
+their structure.
 
     - Should you use *implementation inheritance* (subclassing) or 
     *specification inheritance* (interfaces)? Why? Can both be used?
     What advantages and disadvantages do you see?
-
-        - Test
 
     - How does your solution follow the Open-Closed Principle better
     than the original code? Think of an extension that is now possible
