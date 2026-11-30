@@ -27,22 +27,40 @@ public abstract class Car {
 	double getCurrentSpeed() { return currentSpeed; }
 	Color getColor() { return color; }
 
-	void setColor(Color clr) { color = clr; }
+	private void setColor(Color clr) { color = clr; }
 
 	void startEngine() { currentSpeed = 0.1; }
 	void stopEngine() { currentSpeed = 0; }
 
 	abstract double speedFactor();
 
+	private double clamp(double amount) {
+		if (amount > 1) {
+			return 1;
+		} else if (amount < 1) {
+			return 0;
+		} else { return amount; }
+	}
+
+	private double limit(double amount) {
+		if (amount < 0) {
+			return amount = 0;
+		} else { return amount; }
+	}
+
 	private void incrementSpeed(double amount) {
-		currentSpeed = getCurrentSpeed() + speedFactor() * amount;
+		currentSpeed = getCurrentSpeed() + speedFactor() * limit(amount);
+
+		if (currentSpeed > getEnginePower()) { currentSpeed = getEnginePower(); }
 	}
 
 	private void decrementSpeed(double amount) {
-		currentSpeed = getCurrentSpeed() - speedFactor() * amount;
+		currentSpeed = getCurrentSpeed() - speedFactor() * limit(amount);
+
+		if (currentSpeed < 0) { currentSpeed = 0; }
 	}
 
-	void gas(double amount) { incrementSpeed(amount); }
-	void brake(double amount) { decrementSpeed(amount); }
+	void gas(double amount) { incrementSpeed(clamp(amount)); }
+	void brake(double amount) { decrementSpeed(clamp(amount)); }
 }
 

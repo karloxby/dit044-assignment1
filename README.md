@@ -15,6 +15,8 @@ their structure
     *specification inheritance* (interfaces)? Why? Can both be used?
     What advantages and disadvantages do you see?
 
+        - Test
+
     - How does your solution follow the Open-Closed Principle better
     than the original code? Think of an extension that is now possible
     without modifying existing code. Can you think of any extensions that
