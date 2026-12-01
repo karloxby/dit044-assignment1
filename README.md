@@ -40,7 +40,7 @@ interface called *Movable*.
 - Create a file called `Movable.java`, which declares an interface with the
 following methods:
 ```java
-`void move();
+void move();
 void turnLeft();
 void turnRight();
 ```
