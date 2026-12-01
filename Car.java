@@ -44,7 +44,7 @@ abstract class Car implements Movable {
 	private double clamp(double amount) {
 		if (amount > 1) {
 			return 1;
-		} else if (amount < 1) {
+		} else if (amount < 0) {
 			return 0;
 		} else { return amount; }
 	}
