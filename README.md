@@ -1,5 +1,9 @@
 # DIT044 Assignment 1
 
+## UML Class Diagram
+
+![UML Class Diagram](docs/assignment1.drawio.svg)
+
 ## Task 1: Basic inheritance
 
 Familiarise yourself with the code in the repository. There are two
