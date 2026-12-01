@@ -35,10 +35,11 @@ interface called *Movable*.
 
 - Create a file called `Movable.java`, which declares an interface with the
 following methods:
+```java
 `void move();
 void turnLeft();
 void turnRight();
-`
+```
 
 - Make your cars implement the *Movable* interface, with some appropriate internal
 representation of their direction and position. The `move` method should increase

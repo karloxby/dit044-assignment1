@@ -1,0 +1,75 @@
+Task 1: Basic inheritance
+
+
+Q:	What is the definition of the Open-Closed Principle (OCP)?
+
+A:	The OCP states that a class should be open to extension,
+	but closed for modification.
+
+	It essentially means that you want to design and structure
+	your code, so it is as modular as possible.
+
+
+Q:	Should you use implementation inheritance (subclassing) or
+	specification inheritance (interfaces)? Why? Can both be used?
+	What advantages and disadvantages do you see?
+
+A:	In this particular case, since both Saab95 and Volvo240 are
+	defined as cars with similiar features, such as an engine,
+	number of doors or methods for movement, generalisation makes
+	sense here.
+
+	It allows us to define common denominators for the cars using
+	a Car superclass, and then extending model specific features to
+	the subclasses, such as turbo or trim factors in this case.
+
+	I don't believe that realisation for this is as efficient of a
+	design choice, since each implementation would need to define
+	their own version of the methods, which could introduce redundancy
+	and code duplication.
+
+	But to answer the question: Yes, both can be used. See above.
+
+
+Q:	How does your solution follow the Open-Closed Principle better than
+	the original code? Think of an extension that is now possible without
+	modifying existing code. Can you think of any extension that would
+	require changing existing code?
+
+A:	Before, both Volvo240 and Saab95 shared a lot of similarities. And
+	they were defined for each class, even though they were essentially
+	the same, both in terms of attributes and methods.
+
+	When introducing generalisation as a design choice, we inherently
+	move the responsibility of requirements in regard to initialisation
+	to the super class, which allows both the Volvo240 and Saab95 to
+	inherit their corresponding properties, without having to define them.
+
+	However, they are still open for extension. I think the best example
+	of this is turbo and trim factor. These are features which are model
+	specific, without having to modify the super class.
+
+	We could also introduce rev limiter on a specific model, which in
+	theory could supress how the speed factor is calculated, both on
+	existing car models or in a completely new car subclass, without
+	modifying the existing super class.
+
+	However, if I wanted to introduce something like fuel consumption,
+	which affects for how long cars can run, it'd probably be preferable
+	to modify the existing super class first, before extending it to
+	the inheriting classes, lest we introduce more redundancy.
+
+
+Q:	Which visibility should you use for the different methods and variables
+	the class contains? What interface should you expose?
+
+A:	See UML diagram as reference.
+
+	Honestly, I started out by setting everything to private as a baseline.
+	Then I progressively tried to widen visibility and access privilege for
+	interfaces, while preventing compile errors.
+
+	For example, setting the attributes of the Car super class to private,
+	while allowing package private getter methods is a generally good
+	design choice.
+
